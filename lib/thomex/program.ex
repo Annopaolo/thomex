@@ -50,6 +50,10 @@ defmodule Thomex.Program do
   def assert?(:bol, prev, _next), do: prev == :bot or prev == :nl
   def assert?(:eot, _prev, next), do: next == :eot
   def assert?(:eol, _prev, next), do: next == :eot or next == :nl
-  def assert?(:wordb, prev, next), do: (prev == :word) != (next == :word)
-  def assert?(:nwordb, prev, next), do: (prev == :word) == (next == :word)
+  def assert?(:wordb, prev, next), do: word_boundary?(prev, next)
+  def assert?(:nwordb, prev, next), do: not word_boundary?(prev, next)
+
+  # Exactly one side of the position is a word character.
+  defp word_boundary?(:word, next), do: next != :word
+  defp word_boundary?(_prev, next), do: next == :word
 end

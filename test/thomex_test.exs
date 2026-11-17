@@ -142,7 +142,9 @@ defmodule ThomexTest do
     test "a brace that does not form a repetition is literal" do
       assert Thomex.match("a{,2}", "a{,2}") == {:match, ["a{,2}"]}
       assert Thomex.match("x{}", "x{}") == {:match, ["x{}"]}
-      assert Thomex.match("{1}", "{1}", capture: :none) == {:error, {:repeat_argument, ~c"missing argument to repetition operator: {1}", ~c"{1}"}}
+
+      assert Thomex.match("{1}", "{1}", capture: :none) ==
+               {:error, {:repeat_argument, ~c"missing argument to repetition operator: {1}", ~c"{1}"}}
     end
 
     test "POSIX classes" do
@@ -256,7 +258,19 @@ defmodule ThomexTest do
       subject = "foo a\nb\nfoo_ ba\n\nfoo"
 
       patterns =
-        ["\\bfoo\\b", "(?m)^b$", "a$", "^foo", "\\B", "\\b", "(?m)^$", "o\\b ", "(?m)$\\n^f", "foo\\z", "\\Afoo|b\\b"]
+        [
+          "\\bfoo\\b",
+          "(?m)^b$",
+          "a$",
+          "^foo",
+          "\\B",
+          "\\b",
+          "(?m)^$",
+          "o\\b ",
+          "(?m)$\\n^f",
+          "foo\\z",
+          "\\Afoo|b\\b"
+        ]
 
       for pattern <- patterns, offset <- 0..byte_size(subject) do
         {:ok, re} = Thomex.compile(pattern)
