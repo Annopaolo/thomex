@@ -1,0 +1,46 @@
+{
+  "name": "thomex",
+  "image": "ghcr.io/sortilix-hq/devenv-elixir:main",
+  // The container starts as root so dev doesn't get the firewall capabilities:
+  // Podman gives --cap-add capabilities to a non-root container user, while a
+  // switch from root to dev clears them. DevPod runs shells and lifecycle
+  // commands as remoteUser; egress-check fails if dev has any capabilities.
+  "containerUser": "root",
+  "remoteUser": "dev",
+  // keep-id maps your host user to dev (1000:1000) whatever your host UID is,
+  // so DevPod doesn't need to rewrite dev's UID. NET_ADMIN/NET_RAW are only for
+  // the egress firewall; dev itself has no capabilities and can't sudo iptables.
+  "runArgs": [
+    "--userns=keep-id:uid=1000,gid=1000",
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW"
+  ],
+  // Allowlist-only egress on every start (fails closed), then check it.
+  "postStartCommand": "sudo init-firewall && egress-check",
+  "updateRemoteUserUID": false,
+  // The workspace is a per-workspace named volume, not a bind mount of the host
+  // checkout. The first interactive shell clones DEVENV_WORKSPACE_REPO into it
+  // (scripts/first-shell-setup.sh). Nothing here is secret.
+  "workspaceMount": "source=devenv-ws-${localWorkspaceFolderBasename},target=/workspaces,type=volume",
+  "workspaceFolder": "/workspaces/",
+  "containerEnv": {
+    "DOTFILES_REPO": "${localEnv:DOTFILES_REPO}",
+    "DEVENV_WORKSPACE_REPO": "https://github.com/Annopaolo/thomex.git",
+    "DEVENV_WORKSPACE": "/workspaces/${localWorkspaceFolderBasename}",
+    // Extra egress hosts for this project only, space-separated, on top of the
+    // image's allowlist. The first init-firewall run in a new container locks
+    // them in; recreate the container to change them.
+    "DEVENV_EGRESS_ALLOW": ""
+  },
+  // Named volumes, shared by every workspace that uses these names. Podman
+  // creates them on first use and copies in the image's (dev-owned) mount points.
+  "mounts": [
+    "source=thomex-agent-claude,target=/home/agent/.claude,type=volume",
+    // Your deploy keys (passphrase-protected), never readable by agent.
+    "source=thomex-ssh,target=/home/dev/.ssh,type=volume",
+    "source=thomex-nvim-data,target=/home/dev/.local/share/nvim,type=volume",
+    "source=thomex-nvim-state,target=/home/dev/.local/state/nvim,type=volume",
+    "source=thomex-nvim-cache,target=/home/dev/.cache/nvim,type=volume",
+    "source=thomex-zsh-history,target=/home/dev/.local/state/zsh,type=volume"
+  ]
+}
