@@ -1,11 +1,11 @@
-defmodule Thompson.Pike do
+defmodule Thomex.Pike do
   @moduledoc false
   # Thompson's parallel NFA simulation, extended so that every thread carries
   # its own capture positions (Pike's VM). The thread list is kept in priority
   # order, which yields the same leftmost-first submatches a backtracking
   # engine would report, in O(text * program) time.
 
-  alias Thompson.Program
+  alias Thomex.Program
 
   @doc """
   Searches `bin` from byte `offset`. Returns `nil`, or a tuple of `nslots`

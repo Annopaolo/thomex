@@ -1,4 +1,4 @@
-defmodule Thompson.DFA do
+defmodule Thomex.DFA do
   @moduledoc false
   # The cached ("lazy") DFA from the article: each DFA state is a set of NFA
   # states, and states/transitions are built the first time the input needs
@@ -20,9 +20,9 @@ defmodule Thompson.DFA do
   # repeated calls reuse the automaton, as the C implementation does. It is
   # thrown away when it outgrows the regex's memory budget.
 
-  alias Thompson.Program
+  alias Thomex.Program
 
-  @cache_key :"$thompson_dfa_cache"
+  @cache_key :"$thomex_dfa_cache"
   @max_cached_regexes 16
 
   @spec matches?(map, binary, non_neg_integer) :: boolean

@@ -1,4 +1,4 @@
-defmodule Thompson.Program do
+defmodule Thomex.Program do
   @moduledoc false
   # Helpers shared by the two matching engines.
   #
@@ -8,7 +8,7 @@ defmodule Thompson.Program do
   # sorted tuple of the first code point of each class, so the class of a code
   # point is the index of the last bound that is <= the code point.
 
-  alias Thompson.CharSet
+  alias Thomex.CharSet
 
   def class_of(cp, bounds), do: search(cp, bounds, 0, tuple_size(bounds) - 1)
 

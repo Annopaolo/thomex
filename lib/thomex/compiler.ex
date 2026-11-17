@@ -1,4 +1,4 @@
-defmodule Thompson.Compiler do
+defmodule Thomex.Compiler do
   @moduledoc false
   # Compiles the parser's AST into a Thompson NFA, laid out as a tuple of
   # instructions indexed by program counter:
@@ -10,10 +10,10 @@ defmodule Thompson.Compiler do
   #   :match                 accepting state
   #
   # `mask` is a tuple of booleans indexed by character class (see
-  # Thompson.Program), so testing an input character against any instruction
+  # Thomex.Program), so testing an input character against any instruction
   # is a single `elem/2`.
 
-  alias Thompson.{CharSet, Program}
+  alias Thomex.{CharSet, Program}
 
   def compile(ast, max_mem) do
     max_insts = max(div(max_mem, 64), 16)

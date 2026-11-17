@@ -1,4 +1,4 @@
-defmodule Thompson.CharSet do
+defmodule Thomex.CharSet do
   @moduledoc false
   # A character set is a sorted list of non-overlapping, non-adjacent
   # inclusive code point ranges: [{lo, hi}, ...].

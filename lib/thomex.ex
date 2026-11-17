@@ -1,4 +1,4 @@
-defmodule Thompson do
+defmodule Thomex do
   @moduledoc """
   Regular expression matching in time linear in the size of the input, using
   the automata-based approach described by Russ Cox in
@@ -8,12 +8,12 @@ defmodule Thompson do
   The API mirrors the Erlang [`re2`](https://hex.pm/packages/re2) package
   (which in turn follows OTP's `:re`):
 
-      iex> Thompson.run("Bar-foo-Baz", "FoO", [:caseless])
+      iex> Thomex.run("Bar-foo-Baz", "FoO", [:caseless])
       {:match, ["foo"]}
-      iex> Thompson.replace("Baz-foo-Bar", "foo", "FoO", [])
+      iex> Thomex.replace("Baz-foo-Bar", "foo", "FoO", [])
       "Baz-FoO-Bar"
-      iex> {:ok, re} = Thompson.compile("Foo.*Bar", [:caseless])
-      iex> Thompson.run("Foo-baz-bAr", re)
+      iex> {:ok, re} = Thomex.compile("Foo.*Bar", [:caseless])
+      iex> Thomex.run("Foo-baz-bAr", re)
       {:match, ["Foo-baz-bAr"]}
 
   Two engines share one compiled program:
@@ -28,7 +28,7 @@ defmodule Thompson do
   syntax and known differences.
   """
 
-  alias Thompson.{Compiler, DFA, Parser, Pike, Program}
+  alias Thomex.{Compiler, DFA, Parser, Pike, Program}
 
   @enforce_keys [:source, :insts]
   defstruct [
@@ -251,7 +251,7 @@ defmodule Thompson do
   inserts the whole match (`0`) or the group with that number (`1` to `9`),
   and two backslashes insert a literal backslash:
 
-      Thompson.replace("john smith", "(\\w+) (\\w+)", "\\2, \\1")
+      Thomex.replace("john smith", "(\\w+) (\\w+)", "\\2, \\1")
       #=> "smith, john"
 
   Returns the new binary; `:error` when nothing matched; `{:error, :replace}`

@@ -1,4 +1,4 @@
-defmodule Thompson.Parser do
+defmodule Thomex.Parser do
   @moduledoc false
   # Recursive-descent parser for RE2 syntax (without \p Unicode classes).
   #
@@ -11,7 +11,7 @@ defmodule Thompson.Parser do
   #   {:group, index, node}                capturing group
   #   {:assert, :bot | :bol | :eot | :eol | :wordb | :nwordb}
 
-  alias Thompson.CharSet
+  alias Thomex.CharSet
 
   @max_repeat 1000
 

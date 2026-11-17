@@ -1,4 +1,4 @@
-# Thompson
+# Thomex
 
 Regular expressions for Elixir that run in time linear in the length of the
 input. Matching is done with automata, as described in Russ Cox's
@@ -9,16 +9,16 @@ Pure Elixir, no dependencies, no NIFs. The API is the one of the Erlang
 [`re2`](https://hex.pm/packages/re2) package.
 
 ```elixir
-iex> Thompson.run("Bar-foo-Baz", "FoO", [:caseless])
+iex> Thomex.run("Bar-foo-Baz", "FoO", [:caseless])
 {:match, ["foo"]}
-iex> Thompson.replace("Baz-foo-Bar", "foo", "FoO", [])
+iex> Thomex.replace("Baz-foo-Bar", "foo", "FoO", [])
 "Baz-FoO-Bar"
-iex> {:ok, re} = Thompson.compile("Foo.*Bar", [:caseless])
-iex> Thompson.run("Foo-baz-bAr", re)
+iex> {:ok, re} = Thomex.compile("Foo.*Bar", [:caseless])
+iex> Thomex.run("Foo-baz-bAr", re)
 {:match, ["Foo-baz-bAr"]}
-iex> Thompson.match("on 2026-11-16", "(?P<y>\\d+)-(\\d+)", [{:capture, [:y, 2], :index}])
+iex> Thomex.match("on 2026-11-16", "(?P<y>\\d+)-(\\d+)", [{:capture, [:y, 2], :index}])
 {:match, [{3, 4}, {8, 2}]}
-iex> Thompson.match(log_line, re, capture: :none)     # fastest: DFA only
+iex> Thomex.match(log_line, re, capture: :none)     # fastest: DFA only
 :match
 ```
 
@@ -61,19 +61,19 @@ Not supported: Unicode property classes (`\pL`, `\p{Greek}`) and `\C`.
 
 ## How it works
 
-1. `Thompson.Parser` turns the pattern into an AST.
-2. `Thompson.Compiler` lays the AST out as a Thompson NFA (the article's
+1. `Thomex.Parser` turns the pattern into an AST.
+2. `Thomex.Compiler` lays the AST out as a Thompson NFA (the article's
    `State` graph, stored as a tuple of instructions). All of Unicode is
    partitioned into the few character classes the pattern can tell apart, so
    testing a character against an instruction is one `elem/2`.
 3. Two engines run that program:
-   * `Thompson.DFA` is the article's cached DFA. Each DFA state is a set of
+   * `Thomex.DFA` is the article's cached DFA. Each DFA state is a set of
      NFA states, built the first time the input reaches it. The per-character
      cost on the hot path is one tuple lookup and one map lookup. It answers
      yes/no only and is used for `capture: :none`. The cache lives in the
      process dictionary, keyed by compiled regex, and is discarded when it
      outgrows the `max_mem` budget.
-   * `Thompson.Pike` is the article's parallel NFA simulation in which every
+   * `Thomex.Pike` is the article's parallel NFA simulation in which every
      thread also carries capture positions (Pike's VM, from Cox's follow-up
      article). It is used whenever submatches are requested and costs
      O(text x pattern). Only the capture slots that will be returned are tracked.
