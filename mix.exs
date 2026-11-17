@@ -5,7 +5,7 @@ defmodule Thomex.MixProject do
     [
       app: :thomex,
       version: "0.1.0",
-      elixir: "~> 1.19",
+      elixir: "~> 1.17",
       start_permanent: Mix.env() == :prod,
       # Test data loaded by thomex_test.exs, not a test file itself.
       test_ignore_filters: [~r/generated_cases\.exs$/],
